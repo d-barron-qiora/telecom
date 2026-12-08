@@ -44,6 +44,7 @@ h4{font-weight:500}
 /* ---------- Contenido ---------- */
 main{padding:0 26px 56px;min-width:0;transition:opacity .2s}
 main.loading #view{opacity:.55}
+.aviso{margin:0;padding:10px 0 0;font-size:12px;line-height:1.4;color:var(--muted);text-align:center}
 .filters{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;padding:14px 0 12px;background:rgba(245,247,252,.94);backdrop-filter:blur(8px)}
 .f{display:flex;flex-direction:column;gap:4px;min-width:0}
 .f label{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.03em}
@@ -252,6 +253,7 @@ td.nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
     <p class="side-foot">Los datos se leen directamente de Google Sheets y se actualizan solos.</p>
   </aside>
   <main id="main">
+    <p class="aviso">La información presentada en este visualizador es únicamente de carácter informativo y está sujeta a cambios sin previo aviso.</p>
     <div class="filters" id="filters"></div>
     <div id="view" aria-live="polite"></div>
     <p class="foot">QiORA Telecom · Capital Humano · Seguimiento a ejecutivos de nuevo ingreso</p>
