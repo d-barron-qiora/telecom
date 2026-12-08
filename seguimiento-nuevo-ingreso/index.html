@@ -408,10 +408,16 @@ const NOTA_RE = /^(SOLO ING|NO ENTRA)/;
 function buildModel(csvText){
   if (/^\s*</.test(csvText)) throw new Error('La hoja no es pública (Google devolvió una página de acceso).');
   const rows = parseCSV(csvText);
-  const hi = rows.findIndex(r => { const n = r.map(norm); return n.includes('NOMBRE') && n.includes('ESTATUS'); });
+  const hi = rows.findIndex(r => { const n = r.map(norm); return n.includes('NOMBRE') && (n.includes('ESTATUS') || n.includes('FECHA INGRESO')); });
   if (hi < 0) throw new Error('No se encontró el encabezado (ESTATUS / NOMBRE) en la hoja.');
   const hdr = rows[hi].map(norm), idx = {}, missing = [];
   for (const [k, test] of COLS){ const i = hdr.findIndex(test); if (i >= 0) idx[k] = i; else missing.push(k); }
+  if (!('estatus' in idx)){ // encabezado de ESTATUS ausente o renombrado: se identifica la columna por sus valores
+    const okv = /^(CERTIFICADO|EN PROCESO|BAJA)$/;
+    let best = -1, bestN = 0;
+    for (let c = 0; c < hdr.length; c++){ const n = rows.slice(hi+1).filter(r => okv.test(norm(r[c] ?? ''))).length; if (n > bestN){ best = c; bestN = n; } }
+    if (best >= 0){ idx.estatus = best; const m = missing.indexOf('estatus'); if (m >= 0) missing.splice(m,1); }
+  }
   const miss = REQUIRED.filter(k => !(k in idx));
   if (miss.length) throw new Error('Faltan columnas obligatorias: ' + miss.join(', '));
   const get = (r,k) => (k in idx) ? (r[idx[k]] ?? '') : '';
